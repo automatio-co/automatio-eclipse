@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <description name="Automatio AI Agent for Eclipse" url="https://automatio-co.github.io/automatio-eclipse/">
+      The update site of the Automatio plug-in.
+   </description>
+   <feature id="ai.automatio.eclipse.feature" version="0.0.0">
+      <category name="automatio"/>
+   </feature>
+   <category-def name="automatio" label="Automatio AI Agent"/>
+</site>

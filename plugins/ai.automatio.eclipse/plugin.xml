@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension point="org.eclipse.ui.views">
+      <category id="ai.automatio.eclipse" name="Automatio"/>
+      <view id="ai.automatio.eclipse.tasks" name="Automatio" category="ai.automatio.eclipse"
+            class="ai.automatio.eclipse.TaskView" icon="icons/automatio.png">
+         <description>Give an AI agent a task and open its result</description>
+      </view>
+   </extension>
+
+   <extension point="org.eclipse.ui.commands">
+      <category id="ai.automatio.eclipse" name="Automatio"/>
+      <command id="ai.automatio.eclipse.run" categoryId="ai.automatio.eclipse" name="Run Automatio Task"
+               description="Opens the view where you give the agent a task" defaultHandler="ai.automatio.eclipse.Commands$RunTask"/>
+      <command id="ai.automatio.eclipse.runWithSelection" categoryId="ai.automatio.eclipse" name="Run Automatio Task with Selection"
+               description="Gives the agent a task about the selected text" defaultHandler="ai.automatio.eclipse.Commands$RunTaskWithSelection"/>
+      <command id="ai.automatio.eclipse.readPage" categoryId="ai.automatio.eclipse" name="Read Web Page with Automatio"
+               description="Opens the main text of a public page as Markdown" defaultHandler="ai.automatio.eclipse.Commands$ReadPage"/>
+      <command id="ai.automatio.eclipse.search" categoryId="ai.automatio.eclipse" name="Search the Web with Automatio"
+               description="Opens search results as Markdown, with links" defaultHandler="ai.automatio.eclipse.Commands$Search"/>
+      <command id="ai.automatio.eclipse.setKey" categoryId="ai.automatio.eclipse" name="Set Automatio API Key"
+               description="Checks the key and keeps it in the secure storage" defaultHandler="ai.automatio.eclipse.Commands$SetKey"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution locationURI="toolbar:ai.automatio.eclipse.tasks">
+         <command commandId="ai.automatio.eclipse.search" label="Search" tooltip="Search the web" icon="icons/search.png" style="push"/>
+         <command commandId="ai.automatio.eclipse.readPage" label="Read page" tooltip="Read a web page" icon="icons/page.png" style="push"/>
+         <command commandId="ai.automatio.eclipse.setKey" label="API key" tooltip="Set the API key" icon="icons/key.png" style="push"/>
+      </menuContribution>
+      <menuContribution locationURI="popup:#AbstractTextEditorContext?after=additions">
+         <command commandId="ai.automatio.eclipse.runWithSelection" icon="icons/automatio.png" style="push">
+            <visibleWhen checkEnabled="false">
+               <with variable="selection">
+                  <instanceof value="org.eclipse.jface.text.ITextSelection"/>
+               </with>
+            </visibleWhen>
+         </command>
+      </menuContribution>
+   </extension>
+</plugin>

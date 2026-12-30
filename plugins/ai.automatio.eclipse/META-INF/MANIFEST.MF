@@ -1,0 +1,19 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Automatio AI Agent
+Bundle-Vendor: Automatio
+Bundle-SymbolicName: ai.automatio.eclipse;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-Activator: ai.automatio.eclipse.Activator
+Bundle-ActivationPolicy: lazy
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Automatic-Module-Name: ai.automatio.eclipse
+Require-Bundle: org.eclipse.core.runtime,
+ org.eclipse.core.resources,
+ org.eclipse.equinox.security,
+ org.eclipse.jface.notifications,
+ org.eclipse.jface.text,
+ org.eclipse.ui,
+ org.eclipse.ui.editors,
+ org.eclipse.ui.ide,
+ com.google.gson
